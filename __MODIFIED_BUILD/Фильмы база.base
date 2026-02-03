@@ -1,0 +1,69 @@
+filters:
+  and:
+    - file.folder == "Movies/Фильмы"
+properties:
+  note.Рейтинг:
+    displayName: КинопРейт
+  note.ratingImdb:
+    displayName: рейтIMDB
+  note.Продолжительность:
+    displayName: Длит.
+views:
+  - type: table
+    name: Таблица
+    groupBy:
+      property: Статус
+      direction: ASC
+    order:
+      - file.name
+      - Статус
+      - ОценилНа
+      - Рейтинг
+      - ratingImdb
+      - Дата просмотра
+      - Год
+      - Продолжительность
+      - Жанр
+      - Режиссер
+      - Посоветовал
+      - Комментарий
+      - top250
+      - Страна
+      - file.ctime
+      - budget
+      - ageRating
+    sort:
+      - property: ОценилНа
+        direction: DESC
+      - property: ratingImdb
+        direction: DESC
+      - property: Рейтинг
+        direction: DESC
+      - property: file.ctime
+        direction: DESC
+    columnSize:
+      note.Жанр: 143
+      note.Комментарий: 153
+  - type: table
+    name: Бэклог
+    order:
+      - file.name
+      - Статус
+      - ОценилНа
+      - Рейтинг
+      - ratingImdb
+      - Дата просмотра
+      - Год
+      - Продолжительность
+      - Жанр
+      - Посоветовал
+      - Комментарий
+      - Режиссер
+      - Страна
+      - formula.prev
+    sort:
+      - property: formula.prev
+        direction: ASC
+      - property: ОценилНа
+        direction: DESC
+    rowHeight: medium
